@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bean & Crumbs · Energetic Coffee & Pastry</title>
+
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+
+    <!-- Google Fonts: Montserrat (headings) + Lato (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        /* ----- CSS Variables (Brand Palette) ----- */
+        :root {
+            --brown: #4A2C2A;
+            --cream: #FDF7E4;
+            --orange: #E67E22;
+            --dark: #2C3E50;
+            --glass-bg: rgba(253, 247, 228, 0.18);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --glass-shadow: rgba(74, 44, 42, 0.08);
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* ----- Reset & Base ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .font-body {
+            font-family: 'Lato', sans-serif;
+        }
+
+        /* ----- iOS Glass Effect ----- */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px var(--glass-shadow);
+            border-radius: 20px;
+        }
+
+        .glass-card {
+            background: rgba(253, 247, 228, 0.22);
+            backdrop-filter: blur(10px) saturate(160%);
+            -webkit-backdrop-filter: blur(10px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.30);
+            border-radius: 24px;
+            box-shadow: 0 12px 40px rgba(74, 44, 42, 0.06);
+            transition: var(--transition-smooth);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 48px rgba(74, 44, 42, 0.10);
+            border-color: rgba(230, 126, 34, 0.25);
+        }
+
+        /* ----- Button Glass (primary CTA) ----- */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(74, 44, 42, 0.75);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            font-weight: 700;
+            padding: 0.9rem 2.4rem;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            letter-spacing: 0.01em;
+            transition: var(--transition-smooth);
+            box-shadow: 0 8px 28px rgba(74, 44, 42, 0.18);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: rgba(74, 44, 42, 0.92);
+            transform: scale(1.03) translateY(-2px);
+            box-shadow: 0 16px 40px rgba(74, 44, 42, 0.30);
+            border-color: rgba(230, 126, 34, 0.5);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(230, 126, 34, 0.82);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.30);
+            color: #fff;
+            font-weight: 700;
+            padding: 0.8rem 2.2rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            letter-spacing: 0.01em;
+            transition: var(--transition-smooth);
+            box-shadow: 0 8px 28px rgba(230, 126, 34, 0.25);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(230, 126, 34, 1);
+            transform: scale(1.03) translateY(-2px);
+            box-shadow: 0 16px 40px rgba(230, 126, 34, 0.40);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ----- Coffee Steam "WOW" Animation ----- */
+        .steam-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .steam-particle {
+            position: absolute;
+            bottom: -10%;
+            width: 14px;
+            height: 14px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            filter: blur(4px);
+            animation: riseUp linear infinite;
+            opacity: 0;
+        }
+
+        .steam-particle:nth-child(1) {
+            left: 15%;
+            width: 18px;
+            height: 18px;
+            animation-duration: 6.5s;
+            animation-delay: 0.2s;
+        }
+        .steam-particle:nth-child(2) {
+            left: 30%;
+            width: 12px;
+            height: 12px;
+            animation-duration: 5.8s;
+            animation-delay: 1.0s;
+        }
+        .steam-particle:nth-child(3) {
+            left: 48%;
+            width: 22px;
+            height: 22px;
+            animation-duration: 7.2s;
+            animation-delay: 0.6s;
+        }
+        .steam-particle:nth-child(4) {
+            left: 65%;
+            width: 10px;
+            height: 10px;
+            animation-duration: 5.2s;
+            animation-delay: 1.8s;
+        }
+        .steam-particle:nth-child(5) {
+            left: 80%;
+            width: 16px;
+            height: 16px;
+            animation-duration: 6.9s;
+            animation-delay: 0.0s;
+        }
+        .steam-particle:nth-child(6) {
+            left: 22%;
+            width: 20px;
+            height: 20px;
+            animation-duration: 7.8s;
+            animation-delay: 0.9s;
+        }
+        .steam-particle:nth-child(7) {
+            left: 55%;
+            width: 8px;
+            height: 8px;
+            animation-duration: 4.8s;
+            animation-delay: 2.2s;
+        }
+        .steam-particle:nth-child(8) {
+            left: 72%;
+            width: 24px;
+            height: 24px;
+            animation-duration: 8.0s;
+            animation-delay: 0.4s;
+        }
+        .steam-particle:nth-child(9) {
+            left: 8%;
+            width: 14px;
+            height: 14px;
+            animation-duration: 6.1s;
+            animation-delay: 1.5s;
+        }
+        .steam-particle:nth-child(10) {
+            left: 92%;
+            width: 18px;
+            height: 18px;
+            animation-duration: 7.5s;
+            animation-delay: 0.7s;
+        }
+
+        @keyframes riseUp {
+            0% {
+                transform: translateY(0) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            60% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-120vh) scale(1.8) rotate(120deg);
+                opacity: 0;
+            }
+        }
+
+        /* ----- Hero overlay gradient ----- */
+        .hero-overlay {
+            background: linear-gradient(135deg,
+                    rgba(74, 44, 42, 0.55) 0%,
+                    rgba(44, 62, 80, 0.30) 60%,
+                    rgba(230, 126, 34, 0.20) 100%);
+        }
+
+        /* ----- Menu category headers with accent bar ----- */
+        .menu-category-title {
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+            color: var(--brown);
+            letter-spacing: -0.01em;
+        }
+        .menu-category-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 48px;
+            height: 4px;
+            background: var(--orange);
+            border-radius: 4px;
+        }
+
+        /* ----- Gallery grid hover effect ----- */
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 20px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 6px 24px rgba(74, 44, 42, 0.06);
+            aspect-ratio: 1 / 1;
+            background: #e8e0d0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brown);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            border: 2px dashed rgba(74, 44, 42, 0.15);
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 16px 48px rgba(74, 44, 42, 0.12);
+            border-color: var(--orange);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #d6cdb8;
+        }
+
+        /* ----- Nav link hover ----- */
+        .nav-link {
+            position: relative;
+            font-weight: 600;
+            color: var(--brown);
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2.5px;
+            background: var(--orange);
+            transition: var(--transition-smooth);
+            border-radius: 4px;
+        }
+        .nav-link:hover {
+            color: var(--orange);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* ----- Scroll-trigger fade-up (simple) ----- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ----- Responsive tweaks ----- */
+        @media (max-width: 640px) {
+            .btn-primary {
+                padding: 0.7rem 1.8rem;
+                font-size: 0.95rem;
+            }
+            .btn-secondary {
+                padding: 0.6rem 1.6rem;
+                font-size: 0.9rem;
+            }
+            .steam-particle {
+                display: none;
+            }
+            .steam-particle:nth-child(1),
+            .steam-particle:nth-child(3),
+            .steam-particle:nth-child(5) {
+                display: block;
+            }
+        }
+
+        /* ----- Contact icon row ----- */
+        .contact-icon {
+            color: var(--orange);
+            font-size: 1.3rem;
+            width: 2.2rem;
+            text-align: center;
+        }
+
+        /* ----- Menu item row ----- */
+        .menu-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(74, 44, 42, 0.06);
+        }
+        .menu-item-row:last-of-type {
+            border-bottom: none;
+        }
+        .menu-item-name {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+        .menu-item-price {
+            font-weight: 700;
+            color: var(--orange);
+            font-size: 1rem;
+            letter-spacing: 0.01em;
+        }
+        .menu-item-desc {
+            font-size: 0.85rem;
+            color: rgba(44, 62, 80, 0.6);
+            font-weight: 400;
+            margin-top: 0.1rem;
+        }
+
+        /* ----- Footer ----- */
+        .footer {
+            background: var(--brown);
+            color: rgba(253, 247, 228, 0.8);
+        }
+        .footer a {
+            color: rgba(253, 247, 228, 0.7);
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: var(--orange);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <header class="fixed top-0 left-0 w-full z-50 px-4 py-3 md:px-8 transition-all duration-300 bg-[#FDF7E4]/80 backdrop-blur-lg border-b border-white/20">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-2 text-2xl font-heading font-extrabold text-[#4A2C2A] tracking-tight">
+                <i class="fas fa-mug-saucer text-[#E67E22] text-2xl"></i>
+                <span>Bean &amp; Crumbs</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#menu" class="nav-link">Menu</a>
+                <a href="#about" class="nav-link">Our Story</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#menu" class="btn-secondary text-sm py-2 px-5">
+                    <i class="fas fa-bag-shopping"></i> Order Now
+                </a>
+            </nav>
+
+            <!-- Mobile toggle -->
+            <button id="mobileToggle" class="md:hidden text-[#4A2C2A] text-2xl focus:outline-none" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div id="mobileNav" class="md:hidden hidden mt-3 pb-2 flex flex-col gap-3 bg-[#FDF7E4]/90 backdrop-blur-lg rounded-2xl px-5 py-4 border border-white/20">
+            <a href="#menu" class="nav-link py-1">Menu</a>
+            <a href="#about" class="nav-link py-1">Our Story</a>
+            <a href="#gallery" class="nav-link py-1">Gallery</a>
+            <a href="#contact" class="nav-link py-1">Contact</a>
+            <a href="#menu" class="btn-secondary text-sm py-2 px-5 self-start">
+                <i class="fas fa-bag-shopping"></i> Order Now
+            </a>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="hero" class="relative min-h-[90vh] flex items-center overflow-hidden pt-20">
+        <!-- Background image placeholder -->
+        <img src="" alt="Coffee shop hero background image with warm tones and coffee beans"
+        class="absolute inset-0 w-full h-full object-cover" />
+
+        <!-- Overlay -->
+        <div class="hero-overlay absolute inset-0"></div>
+
+        <!-- Steam Animation "WOW" -->
+        <div class="steam-container">
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full py-16">
+            <div class="max-w-2xl">
+                <!-- Glass badge -->
+                <div class="glass inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold text-[#4A2C2A] mb-5">
+                    <i class="fas fa-fire text-[#E67E22]"></i>
+                    <span>Freshly roasted · Daily baked</span>
+                </div>
+
+                <h1 class="text-5xl sm:text-6xl md:text-7xl font-heading font-extrabold text-white leading-[1.1] drop-shadow-lg">
+                    Freshly Brewed <br />
+                    <span class="text-[#FDF7E4]">Moments</span> Start Here
+                </h1>
+
+                <p class="text-lg md:text-xl text-white/90 font-body max-w-lg mt-5 drop-shadow-md leading-relaxed">
+                    Artisanal coffee &amp; pastries crafted with passion. Every sip, every bite — pure energy.
+                </p>
+
+                <div class="flex flex-wrap gap-4 mt-8">
+                    <a href="#menu" class="btn-primary">
+                        <i class="fas fa-mug-saucer"></i> Order Your Brews &amp; Bakes
+                    </a>
+                    <a href="#menu" class="btn-secondary">
+                        <i class="fas fa-utensils"></i> See Our Full Menu
+                    </a>
+                </div>
+
+                <!-- Small trust row -->
+                <div class="flex items-center gap-6 mt-8 text-white/80 text-sm font-medium">
+                    <span class="flex items-center gap-1"><i class="fas fa-check-circle text-[#E67E22]"></i> 100% Arabica</span>
+                    <span class="flex items-center gap-1"><i class="fas fa-check-circle text-[#E67E22]"></i> Fresh daily</span>
+                    <span class="flex items-center gap-1"><i class="fas fa-check-circle text-[#E67E22]"></i> Artisan bakes</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-white/50 animate-bounce hidden sm:block">
+            <i class="fas fa-chevron-down text-xl"></i>
+        </div>
+    </section>
+
+    <!-- ===== MENU SECTION ===== -->
+    <section id="menu" class="py-20 px-6 md:px-12 bg-[#FDF7E4]">
+        <div class="max-w-6xl mx-auto">
+            <!-- Section header -->
+            <div class="text-center mb-16 fade-up">
+                <span class="inline-block text-[#E67E22] font-semibold text-sm tracking-widest uppercase mb-2">
+                    <i class="fas fa-utensils mr-2"></i> Our Offerings
+                </span>
+                <h2 class="text-4xl md:text-5xl font-heading font-extrabold text-[#4A2C2A]">
+                    Brews &amp; <span class="text-[#E67E22]">Bakes</span>
+                </h2>
+                <p class="text-[#2C3E50]/70 max-w-xl mx-auto mt-3 text-lg">
+                    Crafted with care, priced for everyday joy.
+                </p>
+            </div>
+
+            <!-- Menu Grid – NO IMAGES in menu items -->
+            <div class="grid md:grid-cols-2 gap-10 lg:gap-14">
+
+                <!-- === COFFEE COLUMN === -->
+                <div class="space-y-10">
+
+                    <!-- Espresso Classics -->
+                    <div class="glass-card p-6 md:p-8 fade-up">
+                        <h3 class="menu-category-title text-2xl mb-5 flex items-center gap-2">
+                            <i class="fas fa-mug-hot text-[#E67E22] text-xl"></i> Espresso Classics
+                        </h3>
+                        <div class="space-y-1">
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Espresso</span><div class="menu-item-desc">Single or double, rich &amp; bold</div></div>
+                                <span class="menu-item-price">$3.50</span>
+                            </div>
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Americano</span><div class="menu-item-desc">Espresso with hot water</div></div>
+                                <span class="menu-item-price">$4.00</span>
+                            </div>
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Cappuccino</span><div class="menu-item-desc">Velvety foam, classic ratio</div></div>
+                                <span class="menu-item-price">$5.00</span>
+                            </div>
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Caffè Latte</span><div class="menu-item-desc">Smooth &amp; creamy</div></div>
+                                <span class="menu-item-price">$5.25</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Signature Lattes -->
+                    <div class="glass-card p-6 md:p-8 fade-up">
+                        <h3 class="menu-category-title text-2xl mb-5 flex items-center gap-2">
+                            <i class="fas fa-wand-magic-sparkles text-[#E67E22] text-xl"></i> Signature Lattes
+                        </h3>
+                        <div class="space-y-1">
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Hazelnut Dream</span><div class="menu-item-desc">Toasted hazelnut + oat milk</div></div>
+                                <span class="menu-item-price">$6.00</span>
+                            </div>
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Caramel Brûlée</span><div class="menu-item-desc">Burnt caramel, sea salt</div></div>
+                                <span class="menu-item-price">$6.25</span>
+                            </div>
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Vanilla Cloud</span><div class="menu-item-desc">Madagascar vanilla, steamed milk</div></div>
+                                <span class="menu-item-price">$5.75</span>
+                            </div>
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Mocha Bliss</span><div class="menu-item-desc">Dark chocolate &amp; espresso</div></div>
+                                <span class="menu-item-price">$6.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === PASTRY COLUMN === -->
+                <div class="space-y-10">
+
+                    <!-- Freshly Baked -->
+                    <div class="glass-card p-6 md:p-8 fade-up">
+                        <h3 class="menu-category-title text-2xl mb-5 flex items-center gap-2">
+                            <i class="fas fa-bread-slice text-[#E67E22] text-xl"></i> Freshly Baked
+                        </h3>
+                        <div class="space-y-1">
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Butter Croissant</span><div class="menu-item-desc">Flaky, golden, classic</div></div>
+                                <span class="menu-item-price">$4.50</span>
+                            </div>
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Almond Croissant</span><div class="menu-item-desc">Frangipane &amp; sliced almonds</div></div>
+                                <span class="menu-item-price">$5.25</span>
+                            </div>
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Cinnamon Roll</span><div class="menu-item-desc">Cream cheese glaze</div></div>
+                                <span class="menu-item-price">$5.00</span>
+                            </div>
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Banana Bread</span><div class="menu-item-desc">Walnut, moist &amp; hearty</div></div>
+                                <span class="menu-item-price">$4.75</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sweet Treats -->
+                    <div class="glass-card p-6 md:p-8 fade-up">
+                        <h3 class="menu-category-title text-2xl mb-5 flex items-center gap-2">
+                            <i class="fas fa-cake-candles text-[#E67E22] text-xl"></i> Sweet Treats
+                        </h3>
+                        <div class="space-y-1">
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Brownie</span><div class="menu-item-desc">Fudgy, dark chocolate chunks</div></div>
+                                <span class="menu-item-price">$4.25</span>
+                            </div>
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Cheesecake</span><div class="menu-item-desc">New York style, berry compote</div></div>
+                                <span class="menu-item-price">$6.00</span>
+                            </div>
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Carrot Cake</span><div class="menu-item-desc">Cream cheese frosting</div></div>
+                                <span class="menu-item-price">$5.75</span>
+                            </div>
+                            <div class="menu-item-row">
+                                <div><span class="menu-item-name">Fruit Tart</span><div class="menu-item-desc">Seasonal berries, vanilla custard</div></div>
+                                <span class="menu-item-price">$5.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Note: no images in menu as requested -->
+            <div class="text-center mt-12 fade-up">
+                <p class="text-[#2C3E50]/50 text-sm italic">
+                    <i class="fas fa-leaf mr-1 text-[#E67E22]"></i> All pastries baked fresh daily · Coffee beans roasted in-house
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT US / STORY ===== -->
+    <section id="about" class="py-20 px-6 md:px-12 bg-[#4A2C2A] text-[#FDF7E4]">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid md:grid-cols-5 gap-12 items-center">
+                <div class="md:col-span-3 fade-up">
+                    <span class="inline-block text-[#E67E22] font-semibold text-sm tracking-widest uppercase mb-2">
+                        <i class="fas fa-heart mr-2"></i> Our Story
+                    </span>
+                    <h2 class="text-4xl md:text-5xl font-heading font-extrabold text-white leading-tight">
+                        Passion in <span class="text-[#E67E22]">Every Cup</span>
+                    </h2>
+                    <p class="text-[#FDF7E4]/80 text-lg mt-4 leading-relaxed">
+                        Bean &amp; Crumbs was born from a simple belief: <strong class="text-white">great coffee and fresh pastries bring people together.</strong>
+                        We source single-origin beans, roast them in small batches, and bake our pastries from scratch every morning.
+                    </p>
+                    <p class="text-[#FDF7E4]/70 text-base mt-3 leading-relaxed">
+                        Our team is obsessed with quality — from the perfect espresso extraction to the flakiest croissant.
+                        We're not just a shop; we're a community hub for dreamers, creators, and coffee lovers.
+                    </p>
+                    <div class="flex flex-wrap gap-6 mt-6 text-sm font-medium">
+                        <span class="flex items-center gap-2"><i class="fas fa-seedling text-[#E67E22]"></i> Sustainably sourced</span>
+                        <span class="flex items-center gap-2"><i class="fas fa-hand-holding-heart text-[#E67E22]"></i> Locally loved</span>
+                        <span class="flex items-center gap-2"><i class="fas fa-star text-[#E67E22]"></i> 100+ 5-star reviews</span>
+                    </div>
+                </div>
+                <div class="md:col-span-2 flex justify-center">
+                    <!-- Placeholder image for about (no URL) -->
+                    <div class="w-full max-w-xs aspect-square rounded-3xl overflow-hidden shadow-2xl border-2 border-[#E67E22]/30 bg-[#3d2422] flex items-center justify-center text-[#FDF7E4]/40 text-center p-6">
+                        <div>
+                            <i class="fas fa-store text-5xl text-[#E67E22]/50 mb-3"></i>
+                            <p class="text-sm font-medium">[ About us image placeholder ]</p>
+                            <p class="text-xs opacity-50">Interior · beans · warmth</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section id="gallery" class="py-20 px-6 md:px-12 bg-[#FDF7E4]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14 fade-up">
+                <span class="inline-block text-[#E67E22] font-semibold text-sm tracking-widest uppercase mb-2">
+                    <i class="fas fa-camera mr-2"></i> Visual Vibes
+                </span>
+                <h2 class="text-4xl md:text-5xl font-heading font-extrabold text-[#4A2C2A]">
+                    A Glimpse Into <span class="text-[#E67E22]">Our World</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <!-- Gallery items with placeholder img tags (src="") -->
+                <div class="gallery-item">
+                    <img src="" alt="Freshly baked pastry with golden crust" class="w-full h-full object-cover" />
+                </div>
+                <div class="gallery-item">
+                    <img src="" alt="Coffee latte art with rosetta pattern" class="w-full h-full object-cover" />
+                </div>
+                <div class="gallery-item">
+                    <img src="" alt="Vibrant cafe interior with warm lighting and plants" class="w-full h-full object-cover" />
+                </div>
+                <div class="gallery-item">
+                    <img src="" alt="Assorted artisanal pastries on a wooden board" class="w-full h-full object-cover" />
+                </div>
+                <div class="gallery-item col-span-2 md:col-span-2 aspect-[2/1]">
+                    <img src="" alt="Coffee beans and brewing equipment on a rustic table" class="w-full h-full object-cover" />
+                </div>
+                <div class="gallery-item">
+                    <img src="" alt="Barista pouring steamed milk into espresso" class="w-full h-full object-cover" />
+                </div>
+                <div class="gallery-item">
+                    <img src="" alt="Croissant and cappuccino on a cafe table" class="w-full h-full object-cover" />
+                </div>
+            </div>
+            <p class="text-center text-[#2C3E50]/40 text-sm mt-6 italic">
+                <i class="fas fa-image mr-1"></i> [ Placeholder images — replace src with your own ]
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT & HOURS ===== -->
+    <section id="contact" class="py-20 px-6 md:px-12 bg-[#2C3E50] text-[#FDF7E4]">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12">
+
+                <!-- Contact Info -->
+                <div class="fade-up">
+                    <span class="inline-block text-[#E67E22] font-semibold text-sm tracking-widest uppercase mb-2">
+                        <i class="fas fa-phone mr-2"></i> Get in Touch
+                    </span>
+                    <h2 class="text-4xl font-heading font-extrabold text-white mb-6">
+                        Visit <span class="text-[#E67E22]">Us</span>
+                    </h2>
+
+                    <div class="space-y-5 text-[#FDF7E4]/85">
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-location-dot contact-icon mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-white">Address</p>
+                                <p class="text-[#FDF7E4]/75">123 Brew Lane, Suite 100<br />Coffee District, CA 94103</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-phone contact-icon mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-white">Phone</p>
+                                <p class="text-[#FDF7E4]/75">+1 (555) 234-5678</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-envelope contact-icon mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-white">Email</p>
+                                <p class="text-[#FDF7E4]/75">hello@beanandcrumbs.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-clock contact-icon mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-white">Opening Hours</p>
+                                <div class="text-[#FDF7E4]/75 text-sm space-y-0.5">
+                                    <p>Mon – Fri: 7:00 AM – 7:00 PM</p>
+                                    <p>Sat – Sun: 8:00 AM – 6:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social -->
+                    <div class="flex gap-4 mt-8">
+                        <a href="#" class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-[#FDF7E4] hover:bg-[#E67E22] hover:text-white transition-all duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-[#FDF7E4] hover:bg-[#E67E22] hover:text-white transition-all duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-[#FDF7E4] hover:bg-[#E67E22] hover:text-white transition-all duration-300">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-[#FDF7E4] hover:bg-[#E67E22] hover:text-white transition-all duration-300">
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Map Placeholder / Glass card -->
+                <div class="glass-card p-6 md:p-8 flex flex-col items-center justify-center text-center fade-up" style="background: rgba(253,247,228,0.08); border-color: rgba(255,255,255,0.12);">
+                    <i class="fas fa-map-location-dot text-5xl text-[#E67E22]/60 mb-4"></i>
+                    <h3 class="text-xl font-heading font-bold text-white mb-2">Find Us Here</h3>
+                    <p class="text-[#FDF7E4]/60 text-sm max-w-xs">
+                        123 Brew Lane, Coffee District, CA 94103
+                    </p>
+                    <div class="w-full mt-4 aspect-[4/3] rounded-xl bg-[#1e2d3a] border border-white/10 flex items-center justify-center text-[#FDF7E4]/30 text-sm">
+                        <span><i class="fas fa-map-pin text-[#E67E22] mr-2"></i> Map placeholder</span>
+                    </div>
+                    <p class="text-[#FDF7E4]/30 text-xs mt-3 italic">
+                        [ Replace with embedded map if desired ]
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer py-8 px-6 md:px-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2 font-heading font-bold text-[#FDF7E4]">
+                <i class="fas fa-mug-saucer text-[#E67E22]"></i>
+                <span>Bean &amp; Crumbs</span>
+            </div>
+            <p class="text-[#FDF7E4]/50 text-xs md:text-sm">
+                &copy; 2026 · Freshly brewed with <i class="fas fa-heart text-[#E67E22] text-xs"></i> in the Coffee District
+            </p>
+            <div class="flex gap-6 text-xs text-[#FDF7E4]/40">
+                <a href="#" class="hover:text-[#E67E22] transition">Privacy</a>
+                <a href="#" class="hover:text-[#E67E22] transition">Accessibility</a>
+                <a href="#" class="hover:text-[#E67E22] transition">Careers</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ----- Mobile nav toggle -----
+            const toggleBtn = document.getElementById('mobileToggle');
+            const mobileNav = document.getElementById('mobileNav');
+            if (toggleBtn && mobileNav) {
+                toggleBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const isOpen = mobileNav.classList.toggle('hidden');
+                    toggleBtn.innerHTML = isOpen ?
+                        '<i class="fas fa-bars"></i>' :
+                        '<i class="fas fa-xmark"></i>';
+                });
+                // Close on link click
+                mobileNav.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileNav.classList.add('hidden');
+                        toggleBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    });
+                });
+                // Close on outside click
+                document.addEventListener('click', function(e) {
+                    if (!mobileNav.classList.contains('hidden') &&
+                        !mobileNav.contains(e.target) &&
+                        !toggleBtn.contains(e.target)) {
+                        mobileNav.classList.add('hidden');
+                        toggleBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                });
+            }
+
+            // ----- Scroll-triggered fade-up (Intersection Observer) -----
+            const fadeElements = document.querySelectorAll('.fade-up');
+            if (fadeElements.length) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            // Optionally unobserve after reveal
+                            // observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.15,
+                    rootMargin: '0px 0px -40px 0px'
+                });
+                fadeElements.forEach(el => observer.observe(el));
+            }
+
+            // ----- Navbar shadow on scroll -----
+            const header = document.querySelector('header');
+            let lastScroll = 0;
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+                if (currentScroll > 30) {
+                    header.classList.add('shadow-md');
+                    header.style.borderBottomColor = 'rgba(255,255,255,0.4)';
+                } else {
+                    header.classList.remove('shadow-md');
+                    header.style.borderBottomColor = 'rgba(255,255,255,0.2)';
+                }
+                lastScroll = currentScroll;
+            });
+
+            // ----- Smooth anchor scroll (progressive enhancement) -----
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        const navHeight = header.offsetHeight || 72;
+                        const targetPosition = targetEl.getBoundingClientRect().top + window.pageYOffset -
+                            navHeight - 12;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // ----- (Optional) small "wow" console greeting -----
+            console.log('☕ Bean & Crumbs · Freshly brewed moments start here.');
+
+        })();
+    </script>
+
+</body>
+</html>
